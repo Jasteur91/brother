@@ -1,0 +1,88 @@
+═══════════════════════════════════════════════════════════════
+  VARIABLES D'ENVIRONNEMENT POUR VERCEL
+═══════════════════════════════════════════════════════════════
+
+📋 INSTRUCTIONS :
+   1. Va dans ton projet Vercel → Settings → Environment Variables
+   2. Ajoute chaque variable ci-dessous avec sa valeur
+   3. Clique sur "Save" après chaque variable
+   4. Redéploie ton projet
+
+═══════════════════════════════════════════════════════════════
+
+✅ VARIABLE 1 : SECRET_KEY
+   ───────────────────────────────────────────────────────────
+   Valeur : (Génère une nouvelle clé avec la commande ci-dessous)
+   
+   Commande pour générer :
+   python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+   
+   OU utilise cette clé générée (change-la pour la production) :
+   x5WeCZz0E8M3RElwmiSuKVFdGBdu0hwd5i5L-PeCp44
+
+═══════════════════════════════════════════════════════════════
+
+✅ VARIABLE 2 : JWT_SECRET_KEY
+   ───────────────────────────────────────────────────────────
+   Valeur : (Génère une nouvelle clé avec la commande ci-dessous)
+   
+   Commande pour générer :
+   python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+   
+   OU utilise cette clé générée (change-la pour la production) :
+   g7b3j8xEr0f51hWv0anXIewkXbvUcb9e5_PopdliTh8
+
+═══════════════════════════════════════════════════════════════
+
+✅ VARIABLE 3 : DATABASE_URL
+   ───────────────────────────────────────────────────────────
+   Valeur : (À obtenir depuis Vercel Postgres ou une base externe)
+   
+   Option A - Vercel Postgres (RECOMMANDÉ) :
+   1. Dans ton projet Vercel → Storage → Create Database
+   2. Choisis "Postgres" → Donne un nom → Create
+   3. Va dans Settings de la base → Copie la "Connection String"
+   4. Colle-la ici (elle ressemble à : postgresql://...)
+   
+   Option B - Base externe :
+   - Supabase : https://supabase.com (gratuit)
+   - Railway : https://railway.app (gratuit)
+   - Neon : https://neon.tech (gratuit)
+   
+   Format attendu : postgresql://user:password@host:5432/database
+
+═══════════════════════════════════════════════════════════════
+
+⚙️ VARIABLE OPTIONNELLE 4 : STRIPE_PUBLIC_KEY
+   ───────────────────────────────────────────────────────────
+   Valeur : pk_test_... (seulement si tu veux activer Stripe)
+   
+   Où trouver : Dashboard Stripe → Developers → API keys
+
+═══════════════════════════════════════════════════════════════
+
+⚙️ VARIABLE OPTIONNELLE 5 : STRIPE_SECRET_KEY
+   ───────────────────────────────────────────────────────────
+   Valeur : sk_test_... (seulement si tu veux activer Stripe)
+   
+   Où trouver : Dashboard Stripe → Developers → API keys
+
+═══════════════════════════════════════════════════════════════
+
+📝 RÉCAPITULATIF DES VARIABLES OBLIGATOIRES :
+
+   ✅ SECRET_KEY          → OBLIGATOIRE
+   ✅ JWT_SECRET_KEY      → OBLIGATOIRE  
+   ✅ DATABASE_URL        → OBLIGATOIRE
+   ⚙️ STRIPE_PUBLIC_KEY   → Optionnel
+   ⚙️ STRIPE_SECRET_KEY   → Optionnel
+
+═══════════════════════════════════════════════════════════════
+
+🔧 GÉNÉRER DE NOUVELLES CLÉS :
+
+   Exécute cette commande pour générer des clés sécurisées :
+   
+   python3 generate_keys.py
+
+═══════════════════════════════════════════════════════════════

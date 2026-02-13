@@ -1,0 +1,11 @@
+{
+  "name": "brother-barber-site",
+  "version": "1.0.0",
+  "description": "Brother Barber Creil - Site officiel",
+  "scripts": {
+    "dev": "echo 'Use Vercel CLI: vercel dev'"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

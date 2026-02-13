@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Brother Barber Creil</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #c41e3a;
+            --red-dark: #8b0000;
+            --blue: #1a365d;
+            --blue-light: #2c5282;
+            --cream: #f5f0e6;
+            --gold: #d4a437;
+            --dark: #0d0d0d;
+            --darker: #050505;
+            --white: #ffffff;
+            --transition-fast: 0.3s;
+            --transition-medium: 0.5s;
+            --transition-slow: 0.8s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--red), var(--blue));
+            border-radius: 5px;
+        }
+
+        .barber-pole {
+            position: fixed;
+            width: 30px;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .barber-pole.left { left: 0; }
+        .barber-pole.right { right: 0; }
+        .barber-pole-inner {
+            width: 100%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--red) 0px, var(--red) 20px,
+                var(--white) 20px, var(--white) 40px,
+                var(--blue) 40px, var(--blue) 60px,
+                var(--white) 60px, var(--white) 80px
+            );
+            animation: poleSlide 3s linear infinite;
+        }
+        @keyframes poleSlide {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 5px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .logo-text {
+            background: linear-gradient(135deg, var(--red), var(--white), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color var(--transition-fast);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--blue));
+            transition: width var(--transition-fast);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--red); }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--red);
+        }
+
+        .page-hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=1920') center/cover;
+            opacity: 0.3;
+            filter: grayscale(50%);
+        }
+        .page-hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+        }
+        .page-badge {
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            transform: skewX(-5deg);
+        }
+        .page-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--red), var(--gold), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(25, 25, 25, 0.95), rgba(15, 15, 15, 0.98));
+            border: 2px solid rgba(196, 30, 58, 0.3);
+            padding: 3rem;
+            position: relative;
+        }
+        .booking-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--red), var(--white), var(--blue));
+        }
+
+        /* Booking Steps */
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .booking-steps::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+        .booking-step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            transition: all var(--transition-fast);
+        }
+        .booking-step-item.active .step-number {
+            background: var(--red);
+            border-color: var(--red);
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.5);
+        }
+        .booking-step-item.completed .step-number {
+            background: #00c853;
+            border-color: #00c853;
+        }
+        .step-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+        }
+        .booking-step-item.active .step-label { color: var(--red); }
+
+        /* Step Content */
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .step-title span { color: var(--red); }
+
+        /* Service Selection */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .service-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+        .service-option:hover {
+            border-color: var(--red);
+            background: rgba(196, 30, 58, 0.1);
+        }
+        .service-option.selected {
+            border-color: var(--red);
+            background: rgba(196, 30, 58, 0.2);
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+        }
+        .service-option-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .service-option-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+        .service-option-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--red);
+        }
+        .service-option-duration {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Barber Selection */
+        .barbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .barber-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+        .barber-option:hover {
+            border-color: var(--red);
+        }
+        .barber-option.selected {
+            border-color: var(--gold);
+            background: rgba(212, 164, 55, 0.1);
+            box-shadow: 0 0 20px rgba(212, 164, 55, 0.3);
+        }
+        .barber-option-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--red);
+            transition: all var(--transition-fast);
+        }
+        .barber-option.selected .barber-option-avatar {
+            border-color: var(--gold);
+        }
+        .barber-option-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+        .barber-option-specialty {
+            color: var(--red);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .barber-option-rating {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Date & Time */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: var(--red);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 0.8rem;
+        }
+        .time-slot {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .time-slot:hover:not(.disabled) {
+            border-color: var(--red);
+            background: rgba(196, 30, 58, 0.1);
+        }
+        .time-slot.selected {
+            background: var(--red);
+            border-color: var(--red);
+        }
+        .time-slot.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Payment Options */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .payment-option {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+        .payment-option:hover {
+            border-color: var(--red);
+        }
+        .payment-option.selected {
+            background: rgba(196, 30, 58, 0.1);
+            border-color: var(--red);
+        }
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        .payment-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+        .payment-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+        }
+
+        /* Price Summary */
+        .price-summary {
+            background: rgba(196, 30, 58, 0.1);
+            border: 1px solid var(--red);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+        .price-row:last-child {
+            border-bottom: none;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+        }
+        .price-label { color: rgba(255, 255, 255, 0.7); }
+        .price-value { color: var(--white); }
+
+        /* Cart in booking */
+        .cart-summary {
+            background: rgba(212, 164, 55, 0.1);
+            border-left: 3px solid var(--gold);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .cart-summary-title {
+            font-family: 'Oswald', sans-serif;
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .cart-summary-items {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .nav-btn {
+            padding: 1rem 2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .nav-btn-prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .nav-btn-prev:hover {
+            border-color: var(--white);
+        }
+        .nav-btn-next {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: var(--white);
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+        .nav-btn-next:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+        .nav-btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .nav-btn-confirm {
+            background: linear-gradient(135deg, #00c853, #00a041);
+            color: var(--white);
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+
+        /* Client Info Form */
+        .client-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .client-form .form-group.full {
+            grid-column: span 2;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+        }
+        .success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .success-content {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.98), rgba(15, 15, 15, 0.99));
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid #00c853;
+            position: relative;
+        }
+        .success-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00c853, var(--gold));
+        }
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        .success-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            color: #00c853;
+            margin-bottom: 1rem;
+        }
+        .success-message {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        .success-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        .success-details p {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Oswald', sans-serif;
+        }
+        .success-details p:last-child { border-bottom: none; }
+        .success-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: var(--white);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            background: var(--darker);
+            padding: 3rem 2rem;
+            border-top: 3px solid var(--red);
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+        }
+        .footer-links a:hover { color: var(--red); }
+        .footer-copy {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Credit Card Form Styles */
+        .credit-card-form {
+            background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(10, 10, 10, 0.95));
+            border: 2px solid var(--gold);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 10px;
+        }
+        .card-preview {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+        }
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212, 164, 55, 0.1) 0%, transparent 70%);
+        }
+        .card-preview-inner { position: relative; z-index: 1; }
+        .card-chip { font-size: 2rem; margin-bottom: 1rem; }
+        .card-number-preview {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+        .card-details-preview {
+            display: flex;
+            justify-content: space-between;
+        }
+        .card-label {
+            display: block;
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.2rem;
+            letter-spacing: 1px;
+        }
+        .card-details-preview span:not(.card-label) {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        .secure-badge {
+            background: rgba(0, 200, 83, 0.1);
+            border: 1px solid #00c853;
+            color: #00c853;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 1024px) {
+            .services-grid,
+            .barbers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero { height: 35vh; min-height: 200px; }
+            .page-title { font-size: 3rem; }
+            .page-badge { font-size: 0.75rem; padding: 0.4rem 1rem; letter-spacing: 2px; }
+            
+            .barber-pole { display: none; }
+            
+            .navbar { 
+                padding: 0.8rem 1rem;
+                background: rgba(13, 13, 13, 0.98);
+            }
+            .logo { font-size: 1.3rem; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 85%;
+                height: 100vh;
+                background: rgba(13, 13, 13, 0.99);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right var(--transition-medium);
+                gap: 1.5rem;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.1rem; }
+            .menu-toggle { display: flex; }
+            
+            section { padding: 2rem 1rem; }
+            
+            .booking-container { 
+                padding: 1.5rem 1rem;
+                margin: 0;
+                border-left: none;
+                border-right: none;
+            }
+            
+            .booking-steps { display: none; }
+            
+            .step-title { 
+                font-size: 1.4rem; 
+                letter-spacing: 2px;
+                margin-bottom: 1.5rem;
+                flex-wrap: wrap;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .service-option { 
+                padding: 1rem; 
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                text-align: left;
+            }
+            .service-option-icon { font-size: 2rem; margin-bottom: 0; }
+            .service-option-name { font-size: 1rem; margin-bottom: 0; }
+            .service-option-price { font-size: 1.3rem; }
+            .service-option-duration { font-size: 0.75rem; }
+            
+            .barbers-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .barber-option { padding: 1rem; }
+            .barber-option-avatar { width: 70px; height: 70px; margin-bottom: 0.8rem; }
+            .barber-option-name { font-size: 1.2rem; }
+            .barber-option-specialty { font-size: 0.75rem; }
+            .barber-option-rating { font-size: 0.8rem; }
+            
+            .form-group { margin-bottom: 1rem; }
+            .form-group label { font-size: 0.8rem; margin-bottom: 0.3rem; }
+            .form-group input { padding: 0.8rem 1rem; font-size: 0.95rem; }
+            
+            .time-slots { 
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.5rem;
+            }
+            .time-slot { padding: 0.7rem 0.3rem; font-size: 0.85rem; }
+            
+            .client-form { 
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .client-form .form-group.full { grid-column: span 1; }
+            
+            .payment-options { 
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+                margin-bottom: 1rem;
+            }
+            .payment-option { 
+                padding: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                text-align: left;
+            }
+            .payment-icon { font-size: 2rem; margin-bottom: 0; }
+            .payment-title { font-size: 1rem; }
+            .payment-desc { font-size: 0.8rem; margin-top: 0.2rem; }
+            
+            .price-summary { padding: 1rem; margin-bottom: 1rem; }
+            .price-row { font-size: 0.9rem; padding: 0.4rem 0; }
+            .price-row:last-child { font-size: 1.1rem; }
+            
+            .nav-buttons { 
+                flex-direction: column;
+                gap: 0.8rem;
+                margin-top: 1.5rem;
+            }
+            .nav-btn { 
+                width: 100%; 
+                text-align: center;
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            .nav-btn-prev { order: 2; }
+            .nav-btn-next, .nav-btn-confirm { order: 1; }
+            
+            .credit-card-form { padding: 1rem; margin-top: 1rem; }
+            .card-preview { padding: 1rem; min-height: 150px; }
+            .card-number-preview { font-size: 1rem; letter-spacing: 2px; margin-bottom: 1rem; }
+            .card-chip { font-size: 1.5rem; }
+            .card-details-preview { flex-direction: row; gap: 1rem; }
+            .card-details-preview > div { flex: 1; }
+            .card-details-preview span:not(.card-label) { font-size: 0.8rem; }
+            
+            .success-content { 
+                padding: 1.5rem; 
+                margin: 0.5rem;
+                width: calc(100% - 1rem);
+            }
+            .success-icon { font-size: 3.5rem; }
+            .success-title { font-size: 1.6rem; letter-spacing: 2px; }
+            .success-message { font-size: 0.9rem; margin-bottom: 1.5rem; }
+            .success-details { padding: 1rem; margin-bottom: 1.5rem; }
+            .success-details p { 
+                font-size: 0.85rem; 
+                flex-direction: column; 
+                gap: 0.2rem; 
+                text-align: center;
+                padding: 0.6rem 0;
+            }
+            .success-btn { padding: 0.8rem 2rem; font-size: 1rem; }
+            
+            footer { padding: 2rem 1rem; }
+            .footer-logo { font-size: 1.4rem; letter-spacing: 2px; }
+            .footer-links { 
+                flex-direction: column; 
+                gap: 0.6rem;
+                align-items: center;
+            }
+            .footer-links a { font-size: 0.9rem; }
+            .footer-copy { font-size: 0.75rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title { font-size: 2.5rem; }
+            .page-hero { height: 30vh; min-height: 180px; }
+            
+            .time-slots { grid-template-columns: repeat(3, 1fr); }
+            
+            .barbers-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+            .barber-option-avatar { width: 60px; height: 60px; }
+            .barber-option-name { font-size: 1rem; }
+            
+            .booking-container { padding: 1rem 0.8rem; }
+            .step-title { font-size: 1.2rem; }
+        }
+        
+        @media (max-width: 360px) {
+            .page-title { font-size: 2rem; }
+            .time-slots { grid-template-columns: repeat(3, 1fr); }
+            .barbers-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barber Poles -->
+    <div class="barber-pole left"><div class="barber-pole-inner"></div></div>
+    <div class="barber-pole right"><div class="barber-pole-inner"></div></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index-4.html" class="logo">
+            <span class="logo-icon">💈</span>
+            <span class="logo-text">BROTHER BARBER</span>
+        </a>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index-4.html">Accueil</a></li>
+            <li><a href="services-2.html">Services</a></li>
+            <li><a href="boutique.html">Boutique</a></li>
+            <li><a href="barbers.html">Barbers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html" class="active" style="background: linear-gradient(135deg, var(--red), var(--red-dark)); padding: 0.8rem 1.5rem;">Réserver</a></li>
+        </ul>
+
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <div class="page-badge">PRENEZ RDV EN LIGNE</div>
+            <h1 class="page-title">RÉSERVATION</h1>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section>
+        <div class="booking-container">
+            <!-- Steps Indicator -->
+            <div class="booking-steps">
+                <div class="booking-step-item active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Service</div>
+                </div>
+                <div class="booking-step-item" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Barber</div>
+                </div>
+                <div class="booking-step-item" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Date & Heure</div>
+                </div>
+                <div class="booking-step-item" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Service Selection -->
+            <div class="step-content active" id="step1">
+                <h2 class="step-title"><span>✂️</span> CHOISISSEZ VOTRE SERVICE</h2>
+                <div class="services-grid" id="servicesGrid"></div>
+                
+                <div class="nav-buttons">
+                    <div></div>
+                    <button class="nav-btn nav-btn-next" id="nextBtn1" onclick="nextStep()" disabled>
+                        SUIVANT →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Barber Selection -->
+            <div class="step-content" id="step2">
+                <h2 class="step-title"><span>💈</span> CHOISISSEZ VOTRE BARBER</h2>
+                <div class="barbers-grid" id="barbersGrid"></div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn nav-btn-prev" onclick="prevStep()">
+                        ← PRÉCÉDENT
+                    </button>
+                    <button class="nav-btn nav-btn-next" id="nextBtn2" onclick="nextStep()" disabled>
+                        SUIVANT →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Date & Time -->
+            <div class="step-content" id="step3">
+                <h2 class="step-title"><span>📅</span> DATE & HEURE</h2>
+                
+                <div class="form-group">
+                    <label>Sélectionnez une date</label>
+                    <input type="date" id="bookingDate" onchange="updateTimeSlots()">
+                </div>
+
+                <div class="form-group">
+                    <label>Créneaux disponibles</label>
+                    <div class="time-slots" id="timeSlots">
+                        <p style="color: rgba(255,255,255,0.5); grid-column: span 4;">Veuillez d'abord sélectionner une date</p>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn nav-btn-prev" onclick="prevStep()">
+                        ← PRÉCÉDENT
+                    </button>
+                    <button class="nav-btn nav-btn-next" id="nextBtn3" onclick="nextStep()" disabled>
+                        SUIVANT →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="step-content" id="step4">
+                <h2 class="step-title"><span>✓</span> CONFIRMATION</h2>
+
+                <!-- Client Info -->
+                <div class="client-form">
+                    <div class="form-group">
+                        <label>Prénom</label>
+                        <input type="text" id="clientFirstname" required placeholder="Votre prénom">
+                    </div>
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" id="clientLastname" required placeholder="Votre nom">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="clientEmail" required placeholder="Votre email">
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" id="clientPhone" required placeholder="Votre numéro">
+                    </div>
+                </div>
+
+                <!-- Cart Summary if any -->
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="cart-summary-title">🛒 PRODUITS À RÉCUPÉRER</div>
+                    <div class="cart-summary-items" id="cartSummaryItems"></div>
+                </div>
+
+                <!-- Price Summary -->
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span class="price-label">Service</span>
+                        <span class="price-value" id="summaryService">-</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price-label">Barber</span>
+                        <span class="price-value" id="summaryBarber">-</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price-label">Date</span>
+                        <span class="price-value" id="summaryDate">-</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price-label">Heure</span>
+                        <span class="price-value" id="summaryTime">-</span>
+                    </div>
+                    <div class="price-row" id="summaryProductsRow" style="display: none;">
+                        <span class="price-label">Produits</span>
+                        <span class="price-value" id="summaryProducts">-</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price-label">TOTAL</span>
+                        <span class="price-value" id="summaryTotal">-</span>
+                    </div>
+                </div>
+
+                <!-- Payment Options -->
+                <h3 style="font-family: 'Oswald'; letter-spacing: 2px; margin-bottom: 1rem;">MODE DE PAIEMENT</h3>
+                <div class="payment-options">
+                    <div class="payment-option selected" onclick="selectPayment(this, 'online')">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-title">PAYER EN LIGNE</div>
+                        <div class="payment-desc">Paiement sécurisé par carte</div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment(this, 'onsite')">
+                        <div class="payment-icon">🏪</div>
+                        <div class="payment-title">PAYER SUR PLACE</div>
+                        <div class="payment-desc">Espèces ou carte bancaire</div>
+                    </div>
+                </div>
+                
+                <!-- Bouton Stripe (paiement en ligne) -->
+                <div id="creditCardForm" style="display: none;">
+                    <div style="background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(10, 10, 10, 0.95)); border: 2px solid var(--gold); padding: 2rem; margin-top: 1.5rem; border-radius: 10px; text-align: center;">
+                        <h4 style="font-family: 'Oswald'; letter-spacing: 2px; margin-bottom: 1rem; color: var(--gold);">💳 PAIEMENT SÉCURISÉ STRIPE</h4>
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                            Vous serez redirigé vers la page de paiement sécurisée Stripe pour finaliser votre transaction.
+                        </p>
+                        <div class="secure-badge" style="margin-bottom: 1.5rem;">
+                            🔒 Paiement sécurisé - Vos données sont cryptées
+                        </div>
+                        <button 
+                            id="stripePayButton" 
+                            type="button"
+                            class="nav-btn nav-btn-next nav-btn-confirm"
+                            style="width: 100%;"
+                            onclick="payWithStripe()">
+                            💳 PAYER EN LIGNE (STRIPE)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn nav-btn-prev" onclick="prevStep()">
+                        ← PRÉCÉDENT
+                    </button>
+                    <button class="nav-btn nav-btn-next nav-btn-confirm" onclick="confirmBooking()">
+                        ✓ CONFIRMER LA RÉSERVATION
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <h2 class="success-title">RÉSERVATION CONFIRMÉE!</h2>
+            <p class="success-message">Votre rendez-vous a été enregistré avec succès. Vous recevrez un email de confirmation.</p>
+            <div class="success-details" id="successDetails"></div>
+            <button class="success-btn" onclick="closeSuccessModal()">FERMER</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">💈 BROTHER BARBER CREIL</div>
+        <div class="footer-links">
+            <a href="index-4.html">Accueil</a>
+            <a href="services-2.html">Services</a>
+            <a href="boutique.html">Boutique</a>
+            <a href="barbers.html">Barbers</a>
+            <a href="contact.html">Contact</a>
+            <a href="reservation.html">Réserver</a>
+        </div>
+        <p class="footer-copy">© 2024 Brother Barber Creil - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // Storage keys - must match index.html
+        const STORAGE_KEY_APPOINTMENTS = 'bb_appointments';
+        const STORAGE_KEY_CART = 'bb_cart';
+        
+        // Data
+        const SERVICES = [
+            { id: 1, name: 'Coupe Classique', price: 15, duration: 30, icon: '✂️' },
+            { id: 2, name: 'Coupe + Barbe', price: 25, duration: 45, icon: '💈' },
+            { id: 3, name: 'Dégradé Américain', price: 20, duration: 40, icon: '🔥' },
+            { id: 4, name: 'Taille de Barbe', price: 12, duration: 20, icon: '🧔' },
+            { id: 5, name: 'Rasage Traditionnel', price: 18, duration: 30, icon: '🪒' },
+            { id: 6, name: 'Coloration', price: 35, duration: 60, icon: '🎨' },
+            { id: 7, name: 'Traitement Capillaire', price: 25, duration: 45, icon: '💆' },
+            { id: 8, name: 'Pack VIP', price: 50, duration: 90, icon: '👑' }
+        ];
+
+        const BARBERS = [
+            { id: 1, name: 'Karim', specialty: 'Dégradés', rating: 4.9, image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300' },
+            { id: 2, name: 'Youssef', specialty: 'Barbe', rating: 4.8, image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300' },
+            { id: 3, name: 'Mehdi', specialty: 'Classique', rating: 4.7, image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300' },
+            { id: 4, name: 'Omar', specialty: 'Coloration', rating: 4.9, image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300' }
+        ];
+
+        // State
+        let currentStep = 1;
+        let booking = {
+            service: null,
+            barber: null,
+            date: null,
+            time: null,
+            payment: 'online'
+        };
+        let cart = JSON.parse(localStorage.getItem('bb_cart') || '[]');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            renderBarbers();
+            setMinDate();
+            checkUrlParams();
+            updateCartSummary();
+        });
+
+        function checkUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const barberName = params.get('barber');
+            if (barberName) {
+                const barber = BARBERS.find(b => b.name.toLowerCase() === barberName.toLowerCase());
+                if (barber) {
+                    booking.barber = barber;
+                }
+            }
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = SERVICES.map(s => `
+                <div class="service-option" onclick="selectService(${s.id})">
+                    <div class="service-option-icon">${s.icon}</div>
+                    <div class="service-option-name">${s.name}</div>
+                    <div class="service-option-price">${s.price}€</div>
+                    <div class="service-option-duration">${s.duration} min</div>
+                </div>
+            `).join('');
+        }
+
+        function renderBarbers() {
+            const grid = document.getElementById('barbersGrid');
+            grid.innerHTML = BARBERS.map(b => `
+                <div class="barber-option ${booking.barber?.id === b.id ? 'selected' : ''}" onclick="selectBarber(${b.id})">
+                    <div class="barber-option-avatar" style="background-image: url('${b.image}')"></div>
+                    <div class="barber-option-name">${b.name}</div>
+                    <div class="barber-option-specialty">${b.specialty}</div>
+                    <div class="barber-option-rating">⭐ ${b.rating}</div>
+                </div>
+            `).join('');
+        }
+
+        function setMinDate() {
+            const dateInput = document.getElementById('bookingDate');
+            const today = new Date();
+            dateInput.min = today.toISOString().split('T')[0];
+            const maxDate = new Date();
+            maxDate.setDate(maxDate.getDate() + 30);
+            dateInput.max = maxDate.toISOString().split('T')[0];
+        }
+
+        function selectService(id) {
+            booking.service = SERVICES.find(s => s.id === id);
+            document.querySelectorAll('.service-option').forEach(el => el.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('nextBtn1').disabled = false;
+        }
+
+        function selectBarber(id) {
+            booking.barber = BARBERS.find(b => b.id === id);
+            document.querySelectorAll('.barber-option').forEach(el => el.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('nextBtn2').disabled = false;
+        }
+
+        function updateTimeSlots() {
+            const date = document.getElementById('bookingDate').value;
+            if (!date) return;
+            
+            booking.date = date;
+            const slotsContainer = document.getElementById('timeSlots');
+            
+            // Generate slots from 10:00 to 20:30
+            const slots = [];
+            for (let h = 10; h <= 20; h++) {
+                slots.push(`${h}:00`);
+                slots.push(`${h}:30`);
+            }
+
+            // Get taken slots from localStorage for selected barber and date
+            const appointments = JSON.parse(localStorage.getItem('bb_appointments') || '[]');
+            const takenSlots = appointments
+                .filter(a => a.barberId === booking.barber?.id && a.date === date && a.status !== 'cancelled' && a.status !== 'refused')
+                .map(a => a.time);
+            
+            const now = new Date();
+            const selectedDate = new Date(date + 'T00:00:00');
+            const isToday = selectedDate.toDateString() === now.toDateString();
+
+            slotsContainer.innerHTML = slots.map(slot => {
+                const [hours, minutes] = slot.split(':').map(Number);
+                
+                // Check if slot is in the past (for today only)
+                let isPast = false;
+                if (isToday) {
+                    const currentHour = now.getHours();
+                    const currentMinutes = now.getMinutes();
+                    // Slot is past if the hour has passed, or if same hour but minutes have passed
+                    isPast = (hours < currentHour) || (hours === currentHour && minutes <= currentMinutes);
+                }
+                
+                const isTaken = takenSlots.includes(slot);
+                const isDisabled = isPast || isTaken;
+                
+                let title = 'Disponible';
+                if (isPast) title = 'Créneau passé';
+                else if (isTaken) title = 'Déjà réservé';
+                
+                return `<div class="time-slot ${isDisabled ? 'disabled' : ''}" 
+                    onclick="${isDisabled ? '' : `selectTime('${slot}')`}"
+                    title="${title}">${slot}</div>`;
+            }).join('');
+        }
+
+        function selectTime(time) {
+            booking.time = time;
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('nextBtn3').disabled = false;
+        }
+
+        function updateSummary() {
+            document.getElementById('summaryService').textContent = booking.service?.name || '-';
+            document.getElementById('summaryBarber').textContent = booking.barber?.name || '-';
+            document.getElementById('summaryDate').textContent = booking.date ? 
+                new Date(booking.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : '-';
+            document.getElementById('summaryTime').textContent = booking.time || '-';
+            
+            let total = booking.service?.price || 0;
+            
+            if (cart.length > 0) {
+                const productsTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                total += productsTotal;
+                document.getElementById('summaryProductsRow').style.display = 'flex';
+                document.getElementById('summaryProducts').textContent = `${productsTotal}€`;
+            }
+            
+            document.getElementById('summaryTotal').textContent = `${total}€`;
+        }
+
+        function updateCartSummary() {
+            const cartSummary = document.getElementById('cartSummary');
+            if (cart.length > 0) {
+                cartSummary.style.display = 'block';
+                document.getElementById('cartSummaryItems').innerHTML = cart.map(item => 
+                    `${item.name} x${item.quantity} - ${item.price * item.quantity}€`
+                ).join('<br>');
+            } else {
+                cartSummary.style.display = 'none';
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < 4) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateStepIndicators();
+                
+                if (currentStep === 4) {
+                    updateSummary();
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateStepIndicators();
+            }
+        }
+
+        function updateStepIndicators() {
+            document.querySelectorAll('.booking-step-item').forEach(el => {
+                const step = parseInt(el.dataset.step);
+                el.classList.remove('active', 'completed');
+                if (step < currentStep) el.classList.add('completed');
+                else if (step === currentStep) el.classList.add('active');
+            });
+        }
+
+        // Calcule le total (service + produits) en centimes pour l'API Stripe
+        function getTotalAmountCents() {
+            let total = booking.service?.price || 0;
+            if (cart.length > 0) {
+                const productsTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                total += productsTotal;
+            }
+            return Math.round(total * 100);
+        }
+
+        // Appel à l'API backend pour créer une session Stripe et rediriger le client
+        async function payWithStripe() {
+            const firstname = document.getElementById('clientFirstname').value;
+            const lastname = document.getElementById('clientLastname').value;
+            const email = document.getElementById('clientEmail').value;
+            const phone = document.getElementById('clientPhone').value;
+
+            if (!firstname || !lastname || !email || !phone) {
+                alert('Veuillez remplir tous les champs client avant de payer en ligne.');
+                return;
+            }
+            if (!booking.service || !booking.barber || !booking.date || !booking.time) {
+                alert('Veuillez d\'abord choisir votre service, barber, date et heure.');
+                return;
+            }
+
+            const amount = getTotalAmountCents();
+            if (!amount || amount <= 0) {
+                alert('Montant invalide pour le paiement.');
+                return;
+            }
+
+            const description = `${booking.service.name} avec ${booking.barber.name}`;
+            const successUrl = `${window.location.origin}/reservation.html?payment=success`;
+            const cancelUrl = `${window.location.origin}/reservation.html?payment=cancel`;
+
+            try {
+                const response = await fetch('/api/payments/create-checkout-session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        amount,
+                        currency: 'eur',
+                        description,
+                        successUrl,
+                        cancelUrl
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.url) {
+                    console.error('Erreur Stripe:', data);
+                    alert(data.error || 'Une erreur est survenue lors de la création du paiement Stripe.');
+                    return;
+                }
+
+                // Redirection vers la page de paiement Stripe
+                window.location.href = data.url;
+            } catch (err) {
+                console.error('Erreur réseau Stripe:', err);
+                alert('Impossible de contacter le serveur de paiement. Vérifiez que l\'API est bien démarrée.');
+            }
+        }
+
+        function confirmBooking() {
+            const firstname = document.getElementById('clientFirstname').value;
+            const lastname = document.getElementById('clientLastname').value;
+            const email = document.getElementById('clientEmail').value;
+            const phone = document.getElementById('clientPhone').value;
+
+            if (!firstname || !lastname || !email || !phone) {
+                alert('Veuillez remplir tous les champs');
+                return;
+            }
+
+            // Si paiement en ligne sélectionné → on passe par Stripe (redirection)
+            if (booking.payment === 'online') {
+                payWithStripe();
+                return;
+            }
+
+            // On-site payment = pending (barber validates)
+            const isOnlinePayment = false;
+
+            // Save appointment with all necessary info
+            const appointment = {
+                id: Date.now(),
+                clientName: `${firstname} ${lastname}`,
+                clientEmail: email,
+                clientPhone: phone,
+                serviceId: booking.service.id,
+                serviceName: booking.service.name,
+                servicePrice: booking.service.price,
+                barberId: booking.barber.id,
+                barberName: booking.barber.name,
+                date: booking.date,
+                time: booking.time,
+                paymentMethod: booking.payment,
+                paymentStatus: isOnlinePayment ? 'paid' : 'pending',
+                paymentValidatedBy: isOnlinePayment ? 'online' : null,
+                products: [...cart],
+                status: 'confirmed',
+                createdAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            const appointments = JSON.parse(localStorage.getItem('bb_appointments') || '[]');
+            appointments.push(appointment);
+            localStorage.setItem('bb_appointments', JSON.stringify(appointments));
+            
+            // Log for debugging
+            console.log('New appointment created:', appointment);
+            console.log('Total appointments now:', appointments.length);
+
+            // Clear cart
+            localStorage.removeItem('bb_cart');
+            const productsCount = cart.length;
+            cart = [];
+
+            // Show success modal
+            const details = document.getElementById('successDetails');
+            const paymentInfo = isOnlinePayment 
+                ? '💳 En ligne - VALIDÉ ✓' 
+                : '🏪 Sur place - À régler chez le barber';
+            
+            details.innerHTML = `
+                <p><span>Service</span><span>${booking.service.name}</span></p>
+                <p><span>Barber</span><span>${booking.barber.name}</span></p>
+                <p><span>Date</span><span>${new Date(booking.date).toLocaleDateString('fr-FR')}</span></p>
+                <p><span>Heure</span><span>${booking.time}</span></p>
+                <p><span>Paiement</span><span>${paymentInfo}</span></p>
+                ${productsCount > 0 ? `<p><span>Produits</span><span>${productsCount} article(s) à récupérer</span></p>` : ''}
+            `;
+            document.getElementById('successModal').classList.add('active');
+            
+            // Trigger storage event for other tabs
+            window.dispatchEvent(new StorageEvent('storage', {
+                key: 'bb_appointments',
+                newValue: JSON.stringify(appointments)
+            }));
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+            window.location.href = 'index-4.html';
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        
+        // Show/hide Stripe button based on payment method
+        function selectPayment(element, method) {
+            booking.payment = method;
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            const stripeForm = document.getElementById('creditCardForm');
+            if (stripeForm) {
+                stripeForm.style.display = method === 'online' ? 'block' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>

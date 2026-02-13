@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════
+  🚀 VALEURS PRÊTES À COPIER-COLLER DANS VERCEL
+═══════════════════════════════════════════════════════════════
+
+📋 ÉTAPE 1 : Va dans ton projet Vercel
+   → Settings → Environment Variables
+   → Ajoute ces 3 variables :
+
+───────────────────────────────────────────────────────────────
+
+✅ VARIABLE 1 : SECRET_KEY
+   Valeur à copier :
+   s70Km9gMm4c-2bQXFbnAP7R-HUaMvu_1ozyDs7N5ckU
+
+───────────────────────────────────────────────────────────────
+
+✅ VARIABLE 2 : JWT_SECRET_KEY
+   Valeur à copier :
+   p8w5Q9lKOLukYpfRw2TeP5hpvcKTOBMPTNjZSuUivoo
+
+───────────────────────────────────────────────────────────────
+
+✅ VARIABLE 3 : DATABASE_URL
+   
+   ⚠️ IMPORTANT : Tu dois créer une base de données d'abord !
+   
+   Option A - Vercel Postgres (RECOMMANDÉ - 2 minutes) :
+   1. Dans ton projet Vercel → Clique sur l'onglet "Storage"
+   2. Clique sur "Create Database"
+   3. Choisis "Postgres"
+   4. Donne un nom (ex: "brother-barber-db")
+   5. Clique sur "Create"
+   6. Une fois créée → Va dans "Settings" de la base
+   7. Copie la "Connection String" (elle ressemble à : postgresql://...)
+   8. Colle cette URL dans la variable DATABASE_URL
+   
+   Option B - Base externe rapide :
+   - Va sur https://supabase.com
+   - Crée un compte gratuit
+   - Crée un nouveau projet
+   - Va dans Settings → Database
+   - Copie la "Connection string" (URI)
+   - Colle-la dans DATABASE_URL
+
+───────────────────────────────────────────────────────────────
+
+📝 RÉSUMÉ DES 3 VARIABLES À AJOUTER :
+
+   1. SECRET_KEY = s70Km9gMm4c-2bQXFbnAP7R-HUaMvu_1ozyDs7N5ckU
+   2. JWT_SECRET_KEY = p8w5Q9lKOLukYpfRw2TeP5hpvcKTOBMPTNjZSuUivoo
+   3. DATABASE_URL = (URL de ta base PostgreSQL - voir ci-dessus)
+
+═══════════════════════════════════════════════════════════════
+
+🎯 APRÈS AVOIR AJOUTÉ LES VARIABLES :
+
+   1. Clique sur "Save" pour chaque variable
+   2. Va dans l'onglet "Deployments"
+   3. Clique sur "Redeploy" sur le dernier déploiement
+   4. OU crée un nouveau déploiement
+
+═══════════════════════════════════════════════════════════════
+
+✅ POUR VÉRIFIER QUE ÇA MARCHE :
+
+   Une fois déployé, teste ces URLs :
+   
+   - Page d'accueil : https://ton-site.vercel.app/
+   - API Services : https://ton-site.vercel.app/api/services
+   - API Barbers : https://ton-site.vercel.app/api/barbers
+
+═══════════════════════════════════════════════════════════════

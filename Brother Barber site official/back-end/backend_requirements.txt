@@ -1,0 +1,28 @@
+# =============================================
+# BROTHER BARBER CREIL - PYTHON DEPENDENCIES
+# =============================================
+
+# Flask Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Flask-JWT-Extended==4.5.3
+Flask-SQLAlchemy==3.1.1
+
+# Database
+SQLAlchemy==2.0.21
+
+# Security
+Werkzeug==2.3.7
+PyJWT==2.8.0
+
+# Production Server
+gunicorn==21.2.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Date handling
+python-dateutil==2.8.2
+
+# Payments (Stripe)
+stripe==10.11.0

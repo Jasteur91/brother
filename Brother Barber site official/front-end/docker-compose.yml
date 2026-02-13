@@ -1,0 +1,62 @@
+# =============================================
+# BROTHER BARBER CREIL - DOCKER COMPOSE
+# =============================================
+
+version: '3.8'
+
+services:
+  # Flask API Backend
+  api:
+    build: ./backend
+    container_name: brother-barber-api
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=${SECRET_KEY:-brother-barber-secret-2024}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-jwt-secret-2024}
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/brother_barber
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - brother-barber-network
+
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: brother-barber-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=brother_barber
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - brother-barber-network
+
+  # Nginx Web Server (serves static files)
+  web:
+    image: nginx:alpine
+    container_name: brother-barber-web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - brother-barber-network
+
+networks:
+  brother-barber-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

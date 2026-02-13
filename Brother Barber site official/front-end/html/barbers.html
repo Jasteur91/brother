@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Barbers - Brother Barber Creil</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #c41e3a;
+            --red-dark: #8b0000;
+            --blue: #1a365d;
+            --blue-light: #2c5282;
+            --cream: #f5f0e6;
+            --gold: #d4a437;
+            --dark: #0d0d0d;
+            --darker: #050505;
+            --white: #ffffff;
+            --transition-fast: 0.3s;
+            --transition-medium: 0.5s;
+            --transition-slow: 0.8s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--red), var(--blue));
+            border-radius: 5px;
+        }
+
+        .barber-pole {
+            position: fixed;
+            width: 30px;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .barber-pole.left { left: 0; }
+        .barber-pole.right { right: 0; }
+        .barber-pole-inner {
+            width: 100%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--red) 0px, var(--red) 20px,
+                var(--white) 20px, var(--white) 40px,
+                var(--blue) 40px, var(--blue) 60px,
+                var(--white) 60px, var(--white) 80px
+            );
+            animation: poleSlide 3s linear infinite;
+        }
+        @keyframes poleSlide {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 5px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .logo-text {
+            background: linear-gradient(135deg, var(--red), var(--white), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color var(--transition-fast);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--blue));
+            transition: width var(--transition-fast);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--red); }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--red);
+        }
+
+        .page-hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1920') center/cover;
+            opacity: 0.3;
+            filter: grayscale(50%);
+        }
+        .page-hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+        }
+        .page-badge {
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            transform: skewX(-5deg);
+        }
+        .page-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 6rem;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--red), var(--gold), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+        .intro-text h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+        .intro-text h2 span { color: var(--red); }
+        .intro-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .barbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .barber-card {
+            background: linear-gradient(145deg, rgba(30, 30, 30, 0.95), rgba(15, 15, 15, 0.98));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            transition: all var(--transition-medium);
+            position: relative;
+        }
+        .barber-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, var(--red), transparent);
+            opacity: 0.1;
+            transition: top var(--transition-medium);
+        }
+        .barber-card:hover::before { top: 0; }
+        .barber-card:hover {
+            border-color: var(--red);
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(196, 30, 58, 0.3);
+        }
+
+        .barber-image {
+            height: 350px;
+            background-size: cover;
+            background-position: center top;
+            position: relative;
+        }
+        .barber-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, var(--dark));
+        }
+        .barber-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .barber-content {
+            padding: 2rem;
+            text-align: center;
+        }
+        .barber-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+        .barber-specialty {
+            color: var(--red);
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .barber-bio {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .barber-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        .barber-stat {
+            text-align: center;
+        }
+        .barber-stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        .barber-stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .barber-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .skill-tag {
+            background: rgba(196, 30, 58, 0.2);
+            border: 1px solid var(--red);
+            padding: 0.4rem 1rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: var(--red);
+        }
+
+        .barber-book-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            transition: all var(--transition-fast);
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        }
+        .barber-book-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        .team-values {
+            background: linear-gradient(135deg, var(--red-dark), var(--blue));
+            padding: 5rem 2rem;
+            margin-top: 4rem;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .value-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        .value-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: var(--darker);
+            padding: 3rem 2rem;
+            border-top: 3px solid var(--red);
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+            transition: color var(--transition-fast);
+        }
+        .footer-links a:hover { color: var(--red); }
+        .footer-copy {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .barbers-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero { height: 40vh; min-height: 250px; }
+            .page-title { font-size: 3rem; }
+            .page-badge { font-size: 0.75rem; padding: 0.4rem 1rem; }
+            .page-subtitle { font-size: 1rem; letter-spacing: 3px; }
+            
+            .barber-pole { display: none; }
+            
+            .navbar { 
+                padding: 0.8rem 1rem;
+                background: rgba(13, 13, 13, 0.98);
+            }
+            .logo { font-size: 1.3rem; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 85%;
+                height: 100vh;
+                background: rgba(13, 13, 13, 0.99);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right var(--transition-medium);
+                gap: 1.5rem;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.1rem; }
+            .menu-toggle { display: flex; }
+            
+            section { padding: 3rem 1rem; }
+            
+            .intro-text { margin-bottom: 3rem; }
+            .intro-text h2 { font-size: 1.8rem; letter-spacing: 2px; }
+            .intro-text p { font-size: 1rem; }
+            
+            .barbers-grid { 
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 0;
+            }
+            
+            .barber-card { padding: 1.5rem; }
+            .barber-image { height: 280px; }
+            .barber-badge { 
+                top: 12px; right: 12px;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.75rem;
+            }
+            .barber-content { padding: 1.5rem 0 0; }
+            .barber-name { font-size: 2rem; }
+            .barber-specialty { font-size: 0.9rem; }
+            .barber-bio { font-size: 0.9rem; margin-bottom: 1rem; }
+            .barber-stats { 
+                gap: 1.5rem; 
+                padding: 1rem 0;
+                margin-bottom: 1rem;
+            }
+            .barber-stat-value { font-size: 1.5rem; }
+            .barber-stat-label { font-size: 0.65rem; }
+            .barber-skills { gap: 0.4rem; margin-bottom: 1rem; }
+            .skill-tag { padding: 0.3rem 0.8rem; font-size: 0.75rem; }
+            .barber-book-btn { 
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+                display: block;
+                text-align: center;
+            }
+            
+            .team-values { padding: 3rem 1rem; margin-top: 2rem; }
+            .values-grid { 
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+            .value-card { padding: 1.5rem 1rem; }
+            .value-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+            .value-title { font-size: 1.2rem; }
+            .value-desc { font-size: 0.85rem; }
+            
+            footer { padding: 2rem 1rem; }
+            .footer-logo { font-size: 1.4rem; }
+            .footer-links { flex-direction: column; gap: 0.6rem; }
+            .footer-copy { font-size: 0.75rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title { font-size: 2.5rem; }
+            
+            .barber-image { height: 250px; }
+            .barber-name { font-size: 1.8rem; }
+            .barber-stats { 
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .values-grid { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 360px) {
+            .page-title { font-size: 2rem; }
+            .barber-image { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barber Poles -->
+    <div class="barber-pole left"><div class="barber-pole-inner"></div></div>
+    <div class="barber-pole right"><div class="barber-pole-inner"></div></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index-4.html" class="logo">
+            <span class="logo-icon">💈</span>
+            <span class="logo-text">BROTHER BARBER</span>
+        </a>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index-4.html">Accueil</a></li>
+            <li><a href="services-2.html">Services</a></li>
+            <li><a href="boutique.html">Boutique</a></li>
+            <li><a href="barbers.html" class="active">Barbers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="reservation.html" style="background: linear-gradient(135deg, var(--red), var(--red-dark)); padding: 0.8rem 1.5rem;">Réserver</a></li>
+        </ul>
+
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <div class="page-badge">L'ÉQUIPE</div>
+            <h1 class="page-title">NOS BARBERS</h1>
+            <p class="page-subtitle">Des artistes passionnés à votre service</p>
+        </div>
+    </section>
+
+    <!-- Barbers Section -->
+    <section>
+        <div class="intro-text">
+            <h2>RENCONTREZ NOS <span>EXPERTS</span></h2>
+            <p>Chez Brother Barber, chaque coiffeur est un artiste. Notre équipe combine expertise technique, créativité et passion pour vous offrir une expérience unique. Découvrez les talents qui font de notre salon une référence à Creil.</p>
+        </div>
+
+        <div class="barbers-grid">
+            <!-- Karim -->
+            <div class="barber-card">
+                <div class="barber-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500')">
+                    <div class="barber-badge">⭐ TOP BARBER</div>
+                </div>
+                <div class="barber-content">
+                    <h3 class="barber-name">KARIM</h3>
+                    <p class="barber-specialty">Expert Dégradés</p>
+                    <p class="barber-bio">Passionné par les fades américains, Karim maîtrise l'art du dégradé parfait. Avec plus de 8 ans d'expérience, il est reconnu comme l'un des meilleurs de la région.</p>
+                    
+                    <div class="barber-stats">
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">4.9★</div>
+                            <div class="barber-stat-label">Note</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">1250+</div>
+                            <div class="barber-stat-label">Clients</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">8 ans</div>
+                            <div class="barber-stat-label">Expérience</div>
+                        </div>
+                    </div>
+
+                    <div class="barber-skills">
+                        <span class="skill-tag">Fade</span>
+                        <span class="skill-tag">Dégradé</span>
+                        <span class="skill-tag">Line-up</span>
+                        <span class="skill-tag">Designs</span>
+                    </div>
+
+                    <a href="reservation.html?barber=karim" class="barber-book-btn">RÉSERVER AVEC KARIM</a>
+                </div>
+            </div>
+
+            <!-- Youssef -->
+            <div class="barber-card">
+                <div class="barber-image" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500')">
+                </div>
+                <div class="barber-content">
+                    <h3 class="barber-name">YOUSSEF</h3>
+                    <p class="barber-specialty">Spécialiste Barbe</p>
+                    <p class="barber-bio">Le maître de la barbe. Youssef sublime chaque barbe avec précision et créativité. Rasage traditionnel, sculpture, il transforme votre barbe en œuvre d'art.</p>
+                    
+                    <div class="barber-stats">
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">4.8★</div>
+                            <div class="barber-stat-label">Note</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">980+</div>
+                            <div class="barber-stat-label">Clients</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">6 ans</div>
+                            <div class="barber-stat-label">Expérience</div>
+                        </div>
+                    </div>
+
+                    <div class="barber-skills">
+                        <span class="skill-tag">Barbe</span>
+                        <span class="skill-tag">Rasage</span>
+                        <span class="skill-tag">Sculpture</span>
+                        <span class="skill-tag">Coupe-chou</span>
+                    </div>
+
+                    <a href="reservation.html?barber=youssef" class="barber-book-btn">RÉSERVER AVEC YOUSSEF</a>
+                </div>
+            </div>
+
+            <!-- Mehdi -->
+            <div class="barber-card">
+                <div class="barber-image" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500')">
+                </div>
+                <div class="barber-content">
+                    <h3 class="barber-name">MEHDI</h3>
+                    <p class="barber-specialty">Coupes Classiques</p>
+                    <p class="barber-bio">L'élégance au service de votre style. Mehdi excelle dans les coupes classiques et intemporelles. Ciseaux en main, il sculpte votre coiffure avec finesse.</p>
+                    
+                    <div class="barber-stats">
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">4.7★</div>
+                            <div class="barber-stat-label">Note</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">850+</div>
+                            <div class="barber-stat-label">Clients</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">5 ans</div>
+                            <div class="barber-stat-label">Expérience</div>
+                        </div>
+                    </div>
+
+                    <div class="barber-skills">
+                        <span class="skill-tag">Classique</span>
+                        <span class="skill-tag">Ciseaux</span>
+                        <span class="skill-tag">Coiffure</span>
+                        <span class="skill-tag">Soins</span>
+                    </div>
+
+                    <a href="reservation.html?barber=mehdi" class="barber-book-btn">RÉSERVER AVEC MEHDI</a>
+                </div>
+            </div>
+
+            <!-- Omar -->
+            <div class="barber-card">
+                <div class="barber-image" style="background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500')">
+                    <div class="barber-badge">🎨 ARTISTE</div>
+                </div>
+                <div class="barber-content">
+                    <h3 class="barber-name">OMAR</h3>
+                    <p class="barber-specialty">Coloration & Créatif</p>
+                    <p class="barber-bio">L'artiste du salon. Omar repousse les limites de la créativité avec des colorations audacieuses et des designs uniques. Osez le changement avec lui!</p>
+                    
+                    <div class="barber-stats">
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">4.9★</div>
+                            <div class="barber-stat-label">Note</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">1100+</div>
+                            <div class="barber-stat-label">Clients</div>
+                        </div>
+                        <div class="barber-stat">
+                            <div class="barber-stat-value">7 ans</div>
+                            <div class="barber-stat-label">Expérience</div>
+                        </div>
+                    </div>
+
+                    <div class="barber-skills">
+                        <span class="skill-tag">Coloration</span>
+                        <span class="skill-tag">Designs</span>
+                        <span class="skill-tag">Créatif</span>
+                        <span class="skill-tag">Tendances</span>
+                    </div>
+
+                    <a href="reservation.html?barber=omar" class="barber-book-btn">RÉSERVER AVEC OMAR</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Values -->
+    <div class="team-values">
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">✂️</div>
+                <h3 class="value-title">EXPERTISE</h3>
+                <p class="value-desc">Des années d'expérience et une formation continue pour maîtriser toutes les techniques.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">💎</div>
+                <h3 class="value-title">QUALITÉ</h3>
+                <p class="value-desc">Des produits premium et des équipements professionnels pour un résultat parfait.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3 class="value-title">ÉCOUTE</h3>
+                <p class="value-desc">Chaque client est unique. Nous prenons le temps de comprendre vos envies.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">⭐</div>
+                <h3 class="value-title">PASSION</h3>
+                <p class="value-desc">Notre métier est une passion. Nous aimons ce que nous faisons, et ça se voit.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">💈 BROTHER BARBER CREIL</div>
+        <div class="footer-links">
+            <a href="index-4.html">Accueil</a>
+            <a href="services-2.html">Services</a>
+            <a href="boutique.html">Boutique</a>
+            <a href="barbers.html">Barbers</a>
+            <a href="contact.html">Contact</a>
+            <a href="reservation.html">Réserver</a>
+        </div>
+        <p class="footer-copy">© 2024 Brother Barber Creil - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // Close on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('navLinks').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
